@@ -1,0 +1,9 @@
+{
+  "name": "swaara-test-tools",
+  "private": true,
+  "description": "jsdom harness for A1 Swaara Web snapshot smoke tests",
+  "version": "1.0.0",
+  "dependencies": {
+    "jsdom": "^24.1.3"
+  }
+}

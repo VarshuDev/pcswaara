@@ -1,0 +1,12 @@
+{
+  "name": "a1-swaara-web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A1 Swaara Web — sovereign, ad-free YouTube Music client (static + serverless InnerTube proxy)",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "node serve.mjs",
+    "dev": "node serve.mjs"
+  }
+}

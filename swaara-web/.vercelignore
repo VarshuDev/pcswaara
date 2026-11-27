@@ -1,0 +1,12 @@
+# Vercel hosts the static client + serverless /api functions.
+# The self-hosted Node server stays in the repo, but is not needed here
+# (its presence makes zero-config detect a "root server entrypoint").
+mobile/
+altstore/
+node_modules/
+.vercel
+*.log
+DEPLOY-VERCEL.md
+IOS-BUILD.md
+README.md
+serve.mjs

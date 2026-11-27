@@ -1,0 +1,26 @@
+{
+  "name": "VarshuDev",
+  "identifier": "github.varshudev",
+  "apps": [
+    {
+      "name": "A1 Swaara",
+      "bundleIdentifier": "dev.varshudev.swaara",
+      "developerName": "VarshuDev",
+      "subtitle": "Sovereign music. Zero ads.",
+      "localizedDescription": "Ad-free YouTube Music client — search, browse moods and playlists, synced lyrics and an on-device taste graph. Zero accounts, zero trackers, GPLv3. Sibling to the Android build.",
+      "iconURL": "https://varshudev.github.io/A1Swaara/icons/icon-1024.png",
+      "tintColor": "#FA243C",
+      "category": "music",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "versionDate": "2026-11-24",
+          "downloadURL": "https://github.com/VarshuDev/A1Swaara/releases/download/ios-v1.0.0/A1Swaara-iOS-unsigned.ipa",
+          "localizedDescription": "First AltStore build of A1 Swaara Web. Requires AltStore/SideStore — iOS 14+.",
+          "size": 0
+        }
+      ]
+    }
+  ],
+  "news": []
+}

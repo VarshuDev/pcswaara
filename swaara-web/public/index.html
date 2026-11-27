@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<script>
+/* v18 · dark-only build — force dark boot + light status glyphs */
+(function () {
+  var de = document.documentElement;
+  de.setAttribute('data-theme-boot', 'dark');
+  var m = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');
+  if (m) m.setAttribute('content', 'black-translucent');
+  try {
+    if (window.matchMedia && window.matchMedia('(max-width:1080px)').matches) {
+      de.classList.add('rp-boot-closed'); /* small screens: never auto-open the side panel */
+    }
+  } catch (e) {}
+})();
+</script>
+<title>A1 Swaara Web — Sovereign Music. Zero Ads.</title>
+<meta name="description" content="A1 Swaara Web: the sovereign, ad-free music experience. InnerTube-powered discovery, karaoke-synced lyrics, lossless embeds, your library forever. PC-first, beautifully engineered." />
+<meta name="theme-color" content="#101012" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Swaara" />
+<link rel="manifest" href="/manifest.webmanifest" />
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+<link rel="apple-touch-startup-image" href="/icons/splash-750x1334.png" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2)" />
+<link rel="apple-touch-startup-image" href="/icons/splash-828x1792.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2)" />
+<link rel="apple-touch-startup-image" href="/icons/splash-1125x2436.png" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3)" />
+<link rel="apple-touch-startup-image" href="/icons/splash-1080x2340.png" media="(device-width: 360px) and (device-height: 780px) and (-webkit-device-pixel-ratio: 3)" />
+<link rel="apple-touch-startup-image" href="/icons/splash-1242x2208.png" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3)" />
+<link rel="apple-touch-startup-image" href="/icons/splash-1242x2688.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3)" />
+<link rel="apple-touch-startup-image" href="/icons/splash-1170x2532.png" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3)" />
+<link rel="apple-touch-startup-image" href="/icons/splash-1179x2556.png" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3)" />
+<link rel="apple-touch-startup-image" href="/icons/splash-1284x2778.png" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3)" />
+<link rel="apple-touch-startup-image" href="/icons/splash-1290x2796.png" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3)" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23FA243C'/%3E%3Cpath d='M14 44L26 18h7l7 16 5-12h7' stroke='%23FFFFFF' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://www.youtube.com" crossorigin />
+<link rel="preconnect" href="https://i.ytimg.com" crossorigin />
+<link rel="preconnect" href="https://yt3.googleusercontent.com" crossorigin />
+
+<style id="swaara-critical">
+/* v8 critical paint — Apple-Music light critical rules, duplicated from app.css.
+   A stale/absent app.css can never blank these surfaces. */
+body{background:#101012;color:#F5F5F7;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+.colophon-hero{text-align:center;padding:38px 20px 26px;border-bottom:1px solid rgba(255,255,255,.08)}
+.colophon-mark{width:96px;height:96px}
+.colophon-word{display:block;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,Arial,sans-serif;font-weight:800;font-size:clamp(64px,10vw,140px);line-height:.95;letter-spacing:-.03em;color:#F5F5F7}
+.mood-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:14px}
+.mood-tile{position:relative;height:108px;border-radius:14px;padding:13px 14px;text-align:left;overflow:hidden;border:none;background:#1C1C1E linear-gradient(150deg,var(--stripe,#FA243C),#C22 160%);display:flex;flex-direction:column;justify-content:flex-end;cursor:pointer}
+.mood-tile-title{font-family:inherit;font-weight:700;font-size:13px;color:#fff}
+.mood-tile-arrow{position:absolute;top:11px;right:11px;width:28px;height:28px;border-radius:50%;background:rgba(0,0,0,.32);display:flex;align-items:center;justify-content:center;color:#fff}
+.mood-tile-arrow svg{width:14px;height:14px}
+.mood-hero{border-radius:16px;overflow:hidden;margin:8px 0 4px;border:none;background:#1C1C1E}
+.mood-hero-inner{padding:34px 30px 30px}
+.mood-hero-title{font-family:inherit;font-weight:800;font-size:clamp(28px,3vw,46px);color:#fff;letter-spacing:-.02em}
+.moods-scroll,.colophon-scroll{height:100%;overflow-y:auto;padding:26px 30px 0}
+.skel-tile{height:108px;border-radius:14px;background:#1C1C1E}
+.lyrics-art{width:56px;height:56px;border-radius:8px;background:#1C1C1E;border:none}
+/* ══ A1 SWAARA · v17 WELCOME SPLASH — GAME INTRO ═══════════════════════ */
+.splash{position:fixed;inset:0;z-index:210;overflow:hidden;display:flex;align-items:center;justify-content:center;background:radial-gradient(120% 100% at 50% 36%,#15151A 0%,#060607 62%,#000 100%);cursor:pointer;animation:splashFallbackHide 0s linear 5s forwards}
+@keyframes splashFallbackHide{to{opacity:0;visibility:hidden;pointer-events:none}}
+.splash.is-done{transition:opacity .62s var(--ease,.32,.72,.24,1),transform .62s var(--ease,.32,.72,.24,1),filter .62s var(--ease,.32,.72,.24,1);opacity:0;transform:scale(1.16);filter:blur(16px);pointer-events:none}
+.splash-grid{position:absolute;left:-32%;right:-32%;bottom:-9%;height:48%;background-image:linear-gradient(rgba(250,36,60,.30) 1.6px,transparent 1.6px),linear-gradient(90deg,rgba(250,36,60,.30) 1.6px,transparent 1.6px);background-size:46px 46px;transform:perspective(540px) rotateX(63deg);transform-origin:50% 100%;animation:splashGridRun 2.7s linear infinite;-webkit-mask-image:linear-gradient(to top,#000 32%,transparent 96%);mask-image:linear-gradient(to top,#000 32%,transparent 96%)}
+@keyframes splashGridRun{from{background-position:0 0,0 0}to{background-position:0 92px,0 0}}
+.splash-scan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.045) 0 1px,transparent 1px 4px);opacity:.55;pointer-events:none}
+.splash-vignette{position:absolute;inset:0;background:radial-gradient(82% 72% at 50% 46%,transparent 52%,rgba(0,0,0,.88) 100%);pointer-events:none}
+.splash-corner{position:absolute;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:9px;letter-spacing:.24em;color:rgba(235,235,245,.40);z-index:2;white-space:nowrap}
+.splash-corner-tl{top:max(16px,env(safe-area-inset-top));left:max(20px,env(safe-area-inset-left))}
+.splash-corner-tr{top:max(16px,env(safe-area-inset-top));right:max(20px,env(safe-area-inset-right))}
+.splash-corner-bl{bottom:max(16px,env(safe-area-inset-bottom));left:max(20px,env(safe-area-inset-left));animation:splashSkipPulse 1.15s 1.05s ease-in-out infinite}
+.splash-corner-br{bottom:max(16px,env(safe-area-inset-bottom));right:max(20px,env(safe-area-inset-right))}
+@keyframes splashSkipPulse{0%,100%{opacity:.35}50%{opacity:.95;color:#FF8FA0}}
+.splash-stage{position:relative;text-align:center;transform-style:preserve-3d;z-index:1}
+.splash-credit{font-size:clamp(9px,1.15vw,11px);letter-spacing:.54em;text-indent:.54em;color:rgba(235,235,245,.66);font-weight:600;opacity:0;animation:splashFadeUp .7s .14s forwards}
+@keyframes splashFadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.splash-mark{width:clamp(86px,10.5vw,124px);height:auto;margin:24px auto 8px;display:block;filter:drop-shadow(0 0 30px rgba(250,36,60,.48))}
+.splash-mark .mark-box{opacity:0;transform-origin:50% 50%;animation:markBoxIn .58s .34s forwards}
+@keyframes markBoxIn{0%{opacity:0;transform:scale(.35) rotate(-14deg)}58%{opacity:1;transform:scale(1.2) rotate(3.5deg)}100%{opacity:1;transform:none}}
+.splash-mark .wave{stroke-dasharray:140;stroke-dashoffset:140;animation:waveDraw .78s .8s cubic-bezier(.3,.8,.3,1) forwards}
+@keyframes waveDraw{to{stroke-dashoffset:0}}
+.splash-word{display:flex;justify-content:center;align-items:baseline;gap:.055em;margin:12px 0 6px;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,Arial,sans-serif;font-weight:900;font-size:clamp(54px,10.6vw,122px);line-height:.94;letter-spacing:.015em;user-select:none}
+.splash-word .w-a1{background:linear-gradient(160deg,#FC5C7D 0%,#FA243C 52%,#D70015 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.splash-word span{display:inline-block;opacity:0;color:#F5F5F7;text-shadow:0 0 34px rgba(250,36,60,.34);transform:translate3d(0,-46px,-480px) rotateX(97deg) scale(.6);animation:letterSlam .62s cubic-bezier(.22,1.42,.36,1) var(--d,1s) forwards}
+.splash-word span.w-a1{text-shadow:none;filter:drop-shadow(0 0 26px rgba(250,36,60,.42))}
+.splash-word i{width:.42em}
+@keyframes letterSlam{0%{opacity:0;transform:translate3d(0,-46px,-480px) rotateX(97deg) scale(.6)}58%{opacity:1;transform:translate3d(0,7px,58px) rotateX(-13deg) scale(1.13)}80%{transform:translate3d(0,-2px,-8px) rotateX(4.5deg) scale(.965)}100%{opacity:1;transform:none}}
+.splash-tag{font-size:clamp(8px,1vw,10px);letter-spacing:.6em;text-indent:.6em;color:#FA243C;font-weight:700;opacity:0;animation:splashFadeUp .55s 1.95s forwards}
+.splash-loader{position:absolute;bottom:calc(9.6% + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(430px,74vw);text-align:center;z-index:1}
+.splash-bar{height:4px;border-radius:2px;background:rgba(255,255,255,.12);overflow:hidden;box-shadow:0 0 0 1px rgba(250,36,60,.18),0 0 22px rgba(250,36,60,.12)}
+.splash-bar span{display:block;height:100%;width:100%;background:linear-gradient(90deg,#FC5C7D,#FA243C 55%,#D70015);transform-origin:0 50%;transform:scaleX(0);animation:loadFill 1.75s .5s cubic-bezier(.32,.88,.3,1) forwards;box-shadow:0 0 16px rgba(250,36,60,.75)}
+@keyframes loadFill{0%{transform:scaleX(0)}55%{transform:scaleX(.58)}82%{transform:scaleX(.86)}100%{transform:scaleX(1)}}
+.splash-status{margin-top:13px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:9.5px;letter-spacing:.26em;color:rgba(235,235,245,.55);min-height:14px}
+@media (prefers-reduced-motion:reduce){.splash{display:none}}
+
+</style>
+<link rel="preload" as="image" href="/assets/hero-liquid-chrome.jpg?v=31" fetchpriority="high" />
+<link rel="stylesheet" href="/css/app.css?v=31" />
+</head>
+<body data-theme="dark" data-accent="holo">
+<div class="splash" id="splashScreen" role="presentation" aria-hidden="true">
+  <div class="splash-grid"></div>
+  <div class="splash-scan"></div>
+  <div class="splash-vignette"></div>
+  <div class="splash-corner splash-corner-tl">© VARSHAN GOWDA</div>
+  <div class="splash-corner splash-corner-tr">BUILD 18.0 · STABLE</div>
+  <div class="splash-corner splash-corner-bl">PRESS ANY KEY TO SKIP</div>
+  <div class="splash-corner splash-corner-br">INNERTUBE · YTM</div>
+  <div class="splash-stage">
+    <div class="splash-credit">VARSHAN GOWDA PRESENTS</div>
+    <svg class="splash-mark" viewBox="0 0 64 64" aria-hidden="true">
+      <defs>
+        <linearGradient id="splashGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#FC5C7D"/><stop offset=".55" stop-color="#FA243C"/><stop offset="1" stop-color="#D70015"/>
+        </linearGradient>
+      </defs>
+      <rect class="mark-box" x="2" y="2" width="60" height="60" rx="15" fill="url(#splashGrad)"/>
+      <path class="wave" d="M14 44L26 18h7l7 16 5-12h7" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <h1 class="splash-word" aria-label="A1 SWAARA">
+      <span class="w-a1" style="--d:.95s">A</span><span class="w-a1" style="--d:1.03s">1</span><i></i><span style="--d:1.21s">S</span><span style="--d:1.29s">W</span><span style="--d:1.37s">A</span><span style="--d:1.45s">A</span><span style="--d:1.53s">R</span><span style="--d:1.61s">A</span>
+    </h1>
+    <div class="splash-tag">SOVEREIGN MUSIC · ZERO ADS</div>
+  </div>
+  <div class="splash-loader">
+    <div class="splash-bar"><span></span></div>
+    <div class="splash-status" id="splashStatus">TUNING THE INNERTUBE ENGINE…</div>
+  </div>
+</div>
+
+<!-- ambient layers -->
+<canvas id="ambientCanvas" aria-hidden="true"></canvas>
+<div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+<div class="orb orb-a" aria-hidden="true"></div>
+<div class="orb orb-b" aria-hidden="true"></div>
+<div class="orb orb-c" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<div class="app-shell">
+
+  <!-- ══════════ SIDEBAR ══════════ -->
+  <aside class="sidebar" aria-label="Main navigation">
+    <div class="logo-lockup" id="logoHome" role="button" tabindex="0" aria-label="A1 Swaara — go home">
+      <svg class="logo-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#slg)" stroke="none"/>
+        <path d="M14.5 42L26 19h7.2L40.2 35.8 45 24.5h5.8" stroke="#FFFFFF" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="51.5" cy="46.5" r="3" fill="#FFFFFF"/>
+        <defs><linearGradient id="slg" x1="8" y1="56" x2="56" y2="8"><stop stop-color="#FB618E"/><stop offset=".5" stop-color="#FA243C"/><stop offset="1" stop-color="#D70015"/></linearGradient></defs>
+      </svg>
+      <svg class="logo-mark logo-mark-vision" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#vlg)"/>
+        <path d="M25.5 22.8v18.4c0 1.9 2.1 3.1 3.75 2.05l13.4-9.2a2.4 2.4 0 0 0 0-4.1l-13.4-9.2a2.45 2.45 0 0 0-3.75 2.05Z" fill="#fff"/>
+        <defs><linearGradient id="vlg" x1="6" y1="60" x2="58" y2="4"><stop stop-color="#FFB020"/><stop offset=".42" stop-color="#FF3D2E"/><stop offset=".78" stop-color="#E5124F"/><stop offset="1" stop-color="#8B0A5B"/></linearGradient></defs>
+      </svg>
+      <span class="logo-word"><em>A1</em> SWAARA<span class="logo-sub" id="logoSub">SOVEREIGN SOUND ENGINE</span></span>
+    </div>
+
+    <nav class="side-nav">
+      <button class="side-item is-active" data-route="home" aria-current="page">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5 12 4l8 7.5"/><path d="M6.5 10v9a1.5 1.5 0 0 0 1.5 1.5h8a1.5 1.5 0 0 0 1.5-1.5v-9"/></svg>
+        <span>Home</span>
+      </button>
+      <button class="side-item" data-route="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+        <span>Search</span>
+        <kbd class="kbd">/</kbd>
+      </button>
+      <button class="side-item" data-route="library">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5v15M9 5v15M13.2 5.9l5.6 14.1"/></svg>
+        <span>Library</span>
+      </button>
+      <button class="side-item" data-route="stats">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16M7 16v-5M12 16V8M17 16v-8"/></svg>
+        <span>Aura Stats</span>
+      </button>
+      <button class="side-item" data-route="moods">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.4 8.6-1.9 4.9-4.9 1.9 1.9-4.9 4.9-1.9Z"/></svg>
+        <span>Browse</span>
+      </button>
+      <button class="side-item" data-route="colophon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l2.15 5.5 5.5 2.15-5.5 2.15L12 18.5l-2.15-5.5-5.5-2.15 5.5-2.15L12 3.2Z"/><path d="M19.4 14.5l.75 1.95 1.95.75-1.95.75-.75 1.95-.75-1.95-1.95-.75 1.95-.75.75-1.95Z"/></svg>
+        <span>Colophon</span>
+      </button>
+      <button class="side-item" data-route="settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h10M18 8h2M4 16h2M10 16h10"/><circle cx="16" cy="8" r="2.1"/><circle cx="8" cy="16" r="2.1"/></svg>
+        <span>Settings</span>
+      </button>
+    </nav>
+
+    <nav class="side-nav side-nav-vision" aria-label="Vision sections">
+      <button class="side-item vision-side-item is-active" data-vfeed="all">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.6 6.2L21 11l-6.4 2.8L12 20l-2.6-6.2L3 11l6.4-2.8L12 2Z"/></svg>
+        <span>All Signals</span>
+      </button>
+      <button class="side-item vision-side-item" data-vfeed="news">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5Z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>
+        <span>Pulse — News</span>
+      </button>
+      <button class="side-item vision-side-item" data-vfeed="music">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg>
+        <span>Fresh Videos</span>
+      </button>
+      <button class="side-item vision-side-item" data-vfeed="gaming">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 13h4M8 11v4M15 12.5h.01M18 9.5h.01"/><path d="M17.5 5h-11A5.5 5.5 0 0 0 1 10.5v3A5.5 5.5 0 0 0 6.5 19c1.6 0 3-.7 4-1.8a5.3 5.3 0 0 1 4 1.8 5.5 5.5 0 0 0 5.5-5.5v-3A5.5 5.5 0 0 0 17.5 5Z"/></svg>
+        <span>Gaming</span>
+      </button>
+      <button class="side-item vision-side-item" data-vfeed="tech">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg>
+        <span>Tech Radar</span>
+      </button>
+      <button class="side-item vision-side-item" data-vfeed="live">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.2"/><path d="M7.6 7.6a6.2 6.2 0 0 0 0 8.8M16.4 7.6a6.2 6.2 0 0 1 0 8.8M4.9 4.9a10 10 0 0 0 0 14.2M19.1 4.9a10 10 0 0 1 0 14.2"/></svg>
+        <span>Live Now</span>
+      </button>
+      <button class="side-item vision-side-item" data-vfeed="learn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V6a2 2 0 0 1 2-2h13v13H6a2 2 0 0 0-2 2Z"/><path d="M4 19a2 2 0 0 0 2 2h13"/></svg>
+        <span>Learn</span>
+      </button>
+    </nav>
+
+    <div class="side-section-label">YOUR STASHES <button class="side-section-action" id="newPlaylistSideBtn" aria-label="New playlist">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+    </button></div>
+    <div class="side-playlists" id="sidePlaylists" aria-label="Your playlists"></div>
+
+    <div class="side-foot">
+      <div class="side-badge"><span class="live-dot"></span> INNERTUBE DIRECT · 0 ADS</div>
+      <a class="side-github" href="https://github.com/VarshuDev/A1Swaara" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.9 10.9c.6.1.8-.25.8-.56v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.35-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.75 2.7 1.3 3.3 1 .1-.75.4-1.3.75-1.6-2.55-.3-5.25-1.3-5.25-5.7 0-1.3.45-2.3 1.2-3.15-.15-.3-.5-1.5.1-3.1 0 0 .95-.3 3.15 1.2a10.9 10.9 0 0 1 5.8 0c2.2-1.5 3.15-1.2 3.15-1.2.6 1.6.25 2.8.1 3.1.75.85 1.2 1.85 1.2 3.15 0 4.4-2.7 5.4-5.3 5.7.4.35.8 1.05.8 2.1v3.1c0 .3.2.65.8.55A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg>
+        <span>VarshuDev/A1Swaara</span>
+      </a>
+      <div class="side-version">A1 SWAARA WEB · v9.0 SOUND &amp; VISION</div>
+    </div>
+  </aside>
+
+  <!-- ══════════ MAIN STAGE ══════════ -->
+  <main class="stage" id="stage">
+    <div class="scroll-progress" aria-hidden="true"><span class="scroll-progress-bar" id="scrollProgressBar"></span></div>
+
+    <!-- top bar -->
+    <header class="topbar">
+      <div class="crumb" id="crumbLabel"><span class="crumb-dot"></span>HOME</div>
+      <div class="search-wrap" id="searchWrap">
+        <svg class="search-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+        <input class="search-input" id="globalSearch" type="text" placeholder="Search songs, artists, albums…" autocomplete="off" spellcheck="false" aria-label="Global search" />
+        <button class="search-clear" id="globalSearchClear" aria-label="Clear search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+        <kbd class="kbd search-kbd">/</kbd>
+        <div class="suggest-pop" id="suggestPop" role="listbox" aria-label="Search suggestions"></div>
+      </div>
+      <div class="app-mode" id="appModeToggle" role="group" aria-label="App mode — music or vision">
+        <span class="app-mode-thumb" aria-hidden="true"></span>
+        <button class="app-mode-opt is-active" data-appmode="music" aria-pressed="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg>
+          <span>Music</span>
+        </button>
+        <button class="app-mode-opt" data-appmode="vision" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.5 6.4v11.2c0 1.15 1.25 1.85 2.2 1.24l8.9-5.6a1.47 1.47 0 0 0 0-2.48l-8.9-5.6a1.47 1.47 0 0 0-2.2 1.24Z"/></svg>
+          <span>Vision</span>
+        </button>
+      </div>
+      <button class="icon-btn topbar-btn" id="historyBtn" aria-label="Recently played">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 1.8"/></svg>
+      </button>
+    </header>
+
+    <!-- ticker marquee -->
+    <div class="marquee" aria-hidden="true"><div class="marquee-inner" id="marqueeInner">
+      <span>ZERO ADS</span><i>◆</i><span>SOVEREIGN SOUND</span><i>◆</i><span>INNERTUBE DIRECT</span><i>◆</i><span>SYNCED LYRICS</span><i>◆</i><span>CHAMPAGNE CHROME</span><i>◆</i><span>NO SKIPS FOR BETRAYERS</span><i>◆</i><span>SWAARA PREMIERE</span><i>◆</i>
+      <span>ZERO ADS</span><i>◆</i><span>SOVEREIGN SOUND</span><i>◆</i><span>INNERTUBE DIRECT</span><i>◆</i><span>SYNCED LYRICS</span><i>◆</i><span>CHAMPAGNE CHROME</span><i>◆</i><span>EST. 2026</span><i>◆</i><span>SWAARA PREMIERE</span><i>◆</i>
+    </div></div>
+
+    <!-- views -->
+    <div class="views" id="views">
+
+      <section class="view is-active" id="view-home" data-view="home" aria-label="Home">
+        <div class="home-scroll" id="homeScroll">
+          <div class="billboard" id="billboard">
+            <img class="billboard-art" id="billboardArt" src="/assets/hero-liquid-chrome.jpg?v=31" alt="" fetchpriority="high" decoding="async" />
+            <div class="billboard-scrim"></div>
+            <div class="billboard-body">
+              <span class="billboard-tag"><span class="live-dot"></span> SWAARA SOUNDTRACK <span class="tag-eq"><i></i><i></i><i></i><i></i></span></span>
+              <h1 class="billboard-title" id="billboardTitle">SOUND<br>SO LOUD.</h1>
+              <p class="billboard-sub" id="billboardSub">Your sovereign mix — stitched live from the InnerTube graph, tailored to your taste, scrubbed of ads.</p>
+              <div class="billboard-actions">
+                <button class="btn-holo btn-lg" id="billboardPlay">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13c0 1.55 1.7 2.5 3 1.7l10.2-6.5a2 2 0 0 0 0-3.4L11 3.8a2 2 0 0 0-3 1.7Z"/></svg>
+                  <span id="billboardPlayLabel">Play my mix</span>
+                </button>
+                <button class="btn-ghost btn-lg" id="billboardExplore">Explore trending<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+              </div>
+            </div>
+            <div class="billboard-vinyl" id="billboardVinyl" aria-hidden="true"><span></span></div>
+          </div>
+
+          <div class="shelf" id="shelfRepeat" hidden>
+            <div class="section-head"><div class="section-title"><small>YOUR LOOP · ON THE DEVICE</small>On Repeat</div></div>
+            <div class="hscroll" id="rowOnRepeat"></div>
+          </div>
+          <div class="shelf" id="shelfBecause" hidden>
+            <div class="section-head"><div class="section-title"><small id="becauseKicker">SWAARAGRAPH RECOMMENDS</small>Because you played this</div></div>
+            <div class="hscroll" id="rowBecauseYouPlayed"></div>
+          </div>
+          <div class="shelf" id="shelfForYou" hidden>
+            <div class="section-head"><div class="section-title"><small>RANKED BY YOUR TASTE GRAPH</small>For You</div></div>
+            <div class="hscroll" id="rowForYou"></div>
+          </div>
+
+          <div class="section-head"><div class="section-title"><small>MAXIMUM RELEVANCE · IN</small>Trending in India</div><button class="see-all" data-goto-search="trending hindi songs 2026">See all →</button></div>
+          <div class="hscroll" id="rowTrending" data-row="trending"><div class="skeleton-row">Loading the charts…</div></div>
+
+          <div class="section-head"><div class="section-title"><small>LATE NIGHT FREQUENCY</small>Lo-Fi &amp; Chill</div><button class="see-all" data-goto-search="lofi chill beats">See all →</button></div>
+          <div class="hscroll" id="rowLofi" data-row="lofi"><div class="skeleton-row">Warming up the tape…</div></div>
+
+          <div class="section-head"><div class="section-title"><small>HOT OFF THE PRESS</small>Fresh Releases</div><button class="see-all" data-goto-search="latest hindi songs 2026">See all →</button></div>
+          <div class="hscroll" id="rowFresh" data-row="fresh"><div class="skeleton-row">Unboxing fresh drops…</div></div>
+
+          <div class="section-head"><div class="section-title"><small>PUNJAB X INNERTUBE</small>Trending in Punjabi</div><button class="see-all" data-goto-search="trending punjabi songs 2026">See all →</button></div>
+          <div class="hscroll" id="rowPunjabi" data-row="punjabi"><div class="skeleton-row">Loading the land of dhol…</div></div>
+
+          <div class="section-head"><div class="section-title"><small>OFF THE MAINSTREAM</small>Indie &amp; Alternative</div><button class="see-all" data-goto-search="indie hindi alternative songs">See all →</button></div>
+          <div class="hscroll" id="rowIndie" data-row="indie"><div class="skeleton-row">Finding the underground…</div></div>
+
+          <div class="section-head"><div class="section-title"><small>FROM THE SWAARAGRAPH</small>Song Mixes for You</div></div>
+          <div class="hscroll" id="rowMixes" data-row="mixes"><div class="skeleton-row">Stitching your mixes…</div></div>
+
+          <div class="section-head"><div class="section-title"><small>CROWD-CURATED</small>Community Playlists</div></div>
+          <div class="hscroll" id="rowCommunity" data-row="community"><div class="skeleton-row">Asking the internet…</div></div>
+          <div class="scroll-pad"></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-search" data-view="search" aria-label="Search">
+        <div class="search-scroll">
+          <div class="search-tabs" id="searchTabs" role="tablist">
+            <button class="search-tab is-active" data-tab="songs" role="tab">Songs</button>
+            <button class="search-tab" data-tab="videos" role="tab">Videos</button>
+            <button class="search-tab" data-tab="albums" role="tab">Albums</button>
+            <button class="search-tab" data-tab="artists" role="tab">Artists</button>
+            <button class="search-tab" data-tab="playlists" role="tab">Playlists</button>
+          </div>
+          <div class="search-results" id="searchResults">
+            <div class="empty-state" id="searchEmpty">
+              <div class="empty-holo"></div>
+              <h2>Type it. Find it. Feel it.</h2>
+              <p>Every song YouTube Music knows — straight through the InnerTube, zero ads between you and the music.</p>
+              <div class="empty-chips" id="recentSearchChips"></div>
+            </div>
+          </div>
+          <div class="scroll-pad"></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-library" data-view="library" aria-label="Library">
+        <div class="library-scroll">
+          <div class="library-hero">
+            <div class="library-hero-text">
+              <span class="billboard-tag">Your vault</span>
+              <h1>The good stuff,<br><span class="chrome-text">kept forever.</span></h1>
+              <p>Likes, playlists and history live on this device — sovereign, portable, yours. Export anytime in Settings.</p>
+            </div>
+            <div class="library-hero-stat">
+              <div class="lh-stat"><span class="lh-num" id="libLikedCount">0</span><span class="lh-cap">LIKED</span></div>
+              <div class="lh-stat"><span class="lh-num" id="libPlaylistCount">0</span><span class="lh-cap">PLAYLISTS</span></div>
+              <div class="lh-stat"><span class="lh-num" id="libMinutes">0</span><span class="lh-cap">MINUTES</span></div>
+            </div>
+          </div>
+          <div class="library-tabs" id="libraryTabs" role="tablist">
+            <button class="library-tab is-active" data-libtab="liked" role="tab">Liked Songs</button>
+            <button class="library-tab" data-libtab="playlists" role="tab">Playlists</button>
+            <button class="library-tab" data-libtab="history" role="tab">History</button>
+          </div>
+          <div class="library-panel" id="libraryPanel"></div>
+          <div class="scroll-pad"></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-stats" data-view="stats" aria-label="Aura stats">
+        <div class="stats-scroll">
+          <div class="stats-head">
+            <span class="billboard-tag">Aura report · This device</span>
+            <h1>Your year of <span class="chrome-text">Swaara.</span></h1>
+          </div>
+          <div class="stats-grid">
+            <div class="stat-card stat-card-hero">
+              <span class="stat-kicker">TOTAL LISTENING</span>
+              <span class="stat-big" id="statMinutes">0</span>
+              <span class="stat-unit">minutes · ad-free · priceless</span>
+            </div>
+            <div class="stat-card"><span class="stat-kicker">TRACKS PLAYED</span><span class="stat-big" id="statPlays">0</span><span class="stat-unit">completed &amp; counted</span></div>
+            <div class="stat-card"><span class="stat-kicker">UNIQUE TRACKS</span><span class="stat-big" id="statUnique">0</span><span class="stat-unit">in the rotation</span></div>
+            <div class="stat-card"><span class="stat-kicker">LIKED SONGS</span><span class="stat-big" id="statLiked">0</span><span class="stat-unit">certified bangers</span></div>
+          </div>
+          <div class="stats-columns">
+            <div class="stats-block"><div class="section-title"><small>ON REPEAT</small>Top Tracks</div><div id="topTracks"></div></div>
+            <div class="stats-block"><div class="section-title"><small>OBSESSION MAP</small>Top Artists</div><div id="topArtists"></div></div>
+          </div>
+          <div class="stats-empty" id="statsEmpty" hidden>Spin a few tracks first — your aura will materialize right here.</div>
+          <div class="scroll-pad"></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-settings" data-view="settings" aria-label="Settings">
+        <div class="settings-scroll">
+          <div class="stats-head"><span class="billboard-tag">Tune the engine</span><h1>Settings</h1></div>
+          <div class="settings-group">
+            <div class="settings-group-title">Tint — five system hues</div>
+            <div class="accent-row" id="accentRow">
+              <button class="accent-dot ad-holo is-on" data-accent="holo" aria-label="Music Red"></button>
+              <button class="accent-dot ad-cyan" data-accent="cyan" aria-label="Ocean"></button>
+              <button class="accent-dot ad-violet" data-accent="violet" aria-label="Grape"></button>
+              <button class="accent-dot ad-acid" data-accent="acid" aria-label="Leaf"></button>
+              <button class="accent-dot ad-gold" data-accent="gold" aria-label="Tangerine"></button>
+            </div>
+          </div>
+          <div class="settings-group">
+            <div class="settings-row">
+              <div class="settings-row-text"><div class="settings-row-name">True black (dark mode)</div><div class="settings-row-sub">Pure #000 surfaces — pixels off, battery on.</div></div>
+              <button class="switch" id="amoledToggle" role="switch" aria-checked="false" aria-label="AMOLED true black"></button>
+            </div>
+            <div class="settings-row">
+              <div class="settings-row-text"><div class="settings-row-name">Crossfade</div><div class="settings-row-sub">Two engines, one blend — beat-matched transitions.</div></div>
+              <div class="seg" id="crossfadeSeg" role="group" aria-label="Crossfade duration">
+                <button class="seg-btn is-on" data-fade="0">Off</button>
+                <button class="seg-btn" data-fade="3">3s</button>
+                <button class="seg-btn" data-fade="6">6s</button>
+                <button class="seg-btn" data-fade="8">8s</button>
+              </div>
+            </div>
+            <div class="settings-row">
+              <div class="settings-row-text">
+                <div class="settings-row-name">Discord Rich Presence</div>
+                <div class="settings-row-sub">Show current song, artist, album art, and live progress on your Discord profile.</div>
+              </div>
+              <button class="switch is-on" id="discordRpcToggle" role="switch" aria-checked="true" aria-label="Discord Rich Presence"></button>
+            </div>
+            <div class="settings-row">
+              <div class="settings-row-text">
+                <div class="settings-row-name">Minimize to tray on close</div>
+                <div class="settings-row-sub">Closing the window keeps music playing in the background system tray.</div>
+              </div>
+              <button class="switch is-on" id="closeToTrayToggle" role="switch" aria-checked="true" aria-label="Minimize to tray on close"></button>
+            </div>
+            <div class="settings-row">
+              <div class="settings-row-text">
+                <div class="settings-row-name">Simulate OTA update</div>
+                <div class="settings-row-sub">Test the Over-The-Air update notification, progress bar, and completion flow.</div>
+              </div>
+              <button class="btn-ghost btn-sm" id="simulateOtaBtn">Simulate</button>
+            </div>
+          </div>
+          <div class="settings-group">
+            <div class="settings-group-title">Library sovereignty</div>
+            <div class="settings-row">
+              <div class="settings-row-text"><div class="settings-row-name">Export library</div><div class="settings-row-sub">Likes, playlists, history &amp; stats as one JSON file.</div></div>
+              <button class="btn-ghost btn-sm" id="exportLibraryBtn">Export</button>
+            </div>
+            <div class="settings-row">
+              <div class="settings-row-text"><div class="settings-row-name">Import library</div><div class="settings-row-sub">Restore a previous export — merges, never overwrites blindly.</div></div>
+              <button class="btn-ghost btn-sm" id="importLibraryBtn">Import</button>
+              <input type="file" id="importLibraryInput" accept="application/json" hidden />
+            </div>
+            <div class="settings-row">
+              <div class="settings-row-text"><div class="settings-row-name">Clear history</div><div class="settings-row-sub">Wipes local listening history &amp; stats. Keeps likes &amp; playlists.</div></div>
+              <button class="btn-ghost btn-sm btn-danger" id="clearHistoryBtn">Clear</button>
+            </div>
+          </div>
+          <div class="settings-group" id="otaSettingsGroup" style="display:none;">
+            <div class="settings-group-title">PC App &amp; Over-The-Air (OTA) Updates</div>
+            <div class="settings-row">
+              <div class="settings-row-text">
+                <div class="settings-row-name">Desktop Version</div>
+                <div class="settings-row-sub" id="otaCurrentVer">v1.0.0</div>
+              </div>
+              <span id="otaStatusBadge" style="padding:4px 10px;border-radius:12px;font-size:11px;font-weight:600;background:rgba(255,255,255,0.08);color:#fff;">Up to date</span>
+            </div>
+            <div class="settings-row">
+              <div class="settings-row-text">
+                <div class="settings-row-name">Update Feed Channel</div>
+                <div class="settings-row-sub" id="otaProviderLabel">GitHub Releases (VarshuDev/pcswaara)</div>
+              </div>
+              <button class="btn-ghost btn-sm" id="otaCheckBtn">Check for updates</button>
+            </div>
+            <div class="settings-row" style="flex-direction:column;align-items:stretch;gap:8px;">
+              <div class="settings-row-text">
+                <div class="settings-row-name">Self-Hosted OTA Server URL (Optional)</div>
+                <div class="settings-row-sub">Leave empty to use official GitHub Releases, or enter your self-hosted update server URL.</div>
+              </div>
+              <div style="display:flex;gap:8px;margin-top:4px;">
+                <input type="text" id="otaFeedInput" placeholder="https://your-domain.com/updates" style="flex:1;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.15);border-radius:8px;padding:8px 12px;color:#fff;font-size:12px;" />
+                <button class="btn-ghost btn-sm" id="otaSaveFeedBtn">Save</button>
+              </div>
+            </div>
+            <div id="otaActionBox" style="display:none;padding:14px;border-radius:10px;background:rgba(250,36,60,0.12);border:1px solid rgba(250,36,60,0.3);margin-top:10px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <div id="otaActionText" style="font-weight:600;font-size:13px;color:#fff;">A new version is available!</div>
+                <button class="btn-ghost btn-sm" id="otaActionBtn" style="background:#FA243C;color:#fff;border:none;font-weight:600;">Download Update</button>
+              </div>
+              <div id="otaProgressWrapper" style="display:none;margin-top:10px;">
+                <div style="width:100%;height:6px;background:rgba(255,255,255,0.1);border-radius:3px;overflow:hidden;">
+                  <div id="otaProgressBar" style="width:0%;height:100%;background:#FA243C;transition:width 0.2s ease;"></div>
+                </div>
+                <div id="otaProgressDetails" style="display:flex;justify-content:space-between;font-size:11px;color:rgba(255,255,255,0.6);margin-top:4px;">
+                  <span>0%</span>
+                  <span>0 MB / 0 MB</span>
+                </div>
+              </div>
+            </div>
+            <div class="settings-row">
+              <div class="settings-row-text">
+                <div class="settings-row-name">Discord Rich Presence</div>
+                <div class="settings-row-sub">Show current song, artist, album art, and live progress on your Discord profile.</div>
+              </div>
+              <button class="switch is-on" id="discordRpcToggle" role="switch" aria-checked="true" aria-label="Discord Rich Presence"></button>
+            </div>
+            <div class="settings-row">
+              <div class="settings-row-text">
+                <div class="settings-row-name">Minimize to tray on close</div>
+                <div class="settings-row-sub">Closing the window keeps music playing in the background system tray.</div>
+              </div>
+              <button class="switch is-on" id="closeToTrayToggle" role="switch" aria-checked="true" aria-label="Minimize to tray on close"></button>
+            </div>
+            <div class="settings-row">
+              <div class="settings-row-text">
+                <div class="settings-row-name">Simulate OTA update</div>
+                <div class="settings-row-sub">Test the Over-The-Air update notification, progress bar, and completion flow.</div>
+              </div>
+              <button class="btn-ghost btn-sm" id="simulateOtaBtn">Simulate</button>
+            </div>
+          </div>
+          <div class="settings-about">
+            <svg class="logo-mark logo-mark-sm" viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="16" fill="url(#alg)" stroke="none"/><path d="M14.5 42L26 19h7.2L40.2 35.8 45 24.5h5.8" stroke="#FFFFFF" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="51.5" cy="46.5" r="3" fill="#FFFFFF"/><defs><linearGradient id="alg" x1="8" y1="56" x2="56" y2="8"><stop stop-color="#FB618E"/><stop offset=".5" stop-color="#FA243C"/><stop offset="1" stop-color="#D70015"/></linearGradient></defs></svg>
+            <div>
+              <div class="settings-about-name">A1 SWAARA WEB · v9.0 <span class="chrome-text">SOUND&nbsp;&amp;&nbsp;VISION</span></div>
+              <p>Metadata &amp; discovery: <strong>InnerTube</strong> (YouTube Music graph)<br>Playback: <strong>YouTube IFrame API</strong> · client-side, your network<br>Lyrics: <strong>LRCLIB</strong> · synced, open, keyless<br>No accounts · no ads · no trackers · <strong>GPLv3</strong></p>
+              <a class="side-github" href="https://github.com/VarshuDev/A1Swaara" target="_blank" rel="noopener">github.com/VarshuDev/A1Swaara</a>
+            </div>
+          </div>
+          <div class="scroll-pad"></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-moods" data-view="moods" aria-label="Browse moods and genres">
+        <div class="moods-scroll">
+          <div class="moods-head">
+            <span class="billboard-tag"><span class="live-dot"></span> INNERTUBE · CURATED</span>
+            <h1 class="moods-title">Pick your<br><span class="text-outline">frequency.</span></h1>
+            <p class="moods-sub">Thirteen moods, twenty-seven genres — straight from the YouTube Music graph. Tap one and fall into the rabbit hole.</p>
+          </div>
+          <div class="section-head"><div class="section-title"><small>Moods &amp; moments</small>By Feeling</div></div>
+          <div class="mood-grid" id="moodGrid"></div>
+          <div class="section-head"><div class="section-title"><small>Genres &amp; scenes</small>By Style</div></div>
+          <div class="mood-grid" id="genreGrid"></div>
+          <div class="scroll-pad"></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-colophon" data-view="colophon" aria-label="Colophon — how Swaara Web was made">
+        <div class="colophon-scroll">
+          <div class="colophon-hero">
+            <svg class="colophon-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="16" fill="url(#clg)" stroke="none"/><path d="M14.5 42L26 19h7.2L40.2 35.8 45 24.5h5.8" stroke="#FFFFFF" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="51.5" cy="46.5" r="3" fill="#FFFFFF"/><defs><linearGradient id="clg" x1="8" y1="56" x2="56" y2="8"><stop stop-color="#FB618E"/><stop offset=".5" stop-color="#FA243C"/><stop offset="1" stop-color="#D70015"/></linearGradient></defs></svg>
+            <span class="billboard-tag">Colophon · The Machine</span>
+            <div class="colophon-word" aria-hidden="true">SWAARA</div>
+            <p class="colophon-lede">A sovereign music instrument built in one sitting — no accounts, no ads, no algorithms renting your attention. Just you, the graph, and the music.</p>
+          </div>
+
+          <div class="colophon-grid">
+            <div class="colophon-block"><span class="stat-kicker">01 · The Brain</span><h3>InnerTube</h3><p>Search, browse, radio mixes and up-next — the same YouTube Music graph, spoken through a zero-dependency Node proxy with a 10-minute cache. No API key of yours is ever requested.</p></div>
+            <div class="colophon-block"><span class="stat-kicker">02 · The Throat</span><h3>IFrame Player</h3><p>YouTube's own player engine, embedded — dual instances for quantized crossfade. Streams never touch this server; they flow browser-to-YouTube under your own network and region.</p></div>
+            <div class="colophon-block"><span class="stat-kicker">03 · The Memory</span><h3>LRCLIB</h3><p>Community-synced lyrics, keyless and open, with line-level karaoke highlighting and tap-to-seek. Plain-text fallback when the timestamps don't exist yet.</p></div>
+            <div class="colophon-block"><span class="stat-kicker">04 · The Soul</span><h3>On-device taste graph</h3><p>Plays, minutes, likes and early skips, scored right here on your machine — artist affinity ×2, likes ×4, skips −2, novelty boost, a pinch of jitter. Your taste stays yours; export it anytime.</p></div>
+            <div class="colophon-block"><span class="stat-kicker">05 · The Skin</span><h3>Music Red</h3><p>A straight love letter to the San Bernardino giant — system SF type, near-white grouped surfaces, pure-black dark appearance, inset lists, green iOS switches, one assertive #FA243C. No serif drama, no neon arithmetic; restraint with a red heart. No template was harmed.</p></div>
+            <div class="colophon-block"><span class="stat-kicker">06 · The Law</span><h3>GPLv3</h3><p>Free as in Swaara. Fork it, mod it, ship it — the source is the point. Sibling to VarshuDev/A1Swaara on Android.</p><a class="side-github" href="https://github.com/VarshuDev/A1Swaara" target="_blank" rel="noopener">github.com/VarshuDev/A1Swaara</a></div>
+          </div>
+
+          <div class="colophon-keys">
+            <span class="stat-kicker">Keyboard map</span>
+            <div class="keys-grid">
+              <span><kbd>/</kbd> search</span><span><kbd>Space</kbd> play · pause</span><span><kbd>N</kbd> next</span><span><kbd>P</kbd> previous</span>
+              <span><kbd>L</kbd> like</span><span><kbd>Shift + S</kbd> shuffle</span><span><kbd>R</kbd> repeat</span><span><kbd>Q</kbd> queue</span>
+              <span><kbd>Shift + L</kbd> lyrics</span><span><kbd>F</kbd> fullscreen</span><span><kbd>↑ ↓</kbd> volume</span><span><kbd>Esc</kbd> close</span>
+            </div>
+          </div>
+          <div class="colophon-foot">A1 SWAARA WEB · v9.0 “SOUND &amp; VISION” · BUILT BY VARSHUDEV &amp; FRIENDS · NO TRACKERS WERE ADDED IN THE MAKING OF THIS PLAYER</div>
+          <div class="scroll-pad"></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-detail" data-view="detail" aria-label="Detail">
+        <div class="detail-scroll" id="detailScroll"></div>
+      </section>
+
+      <section class="view" id="view-vision" data-view="vision" aria-label="Vision — YouTube inside Swaara">
+        <div class="vision-scroll" id="visionScroll">
+          <div class="vision-home" id="visionHome">
+            <div class="vision-hero">
+              <div class="vision-hero-copy">
+                <div class="vision-kicker"><span class="vision-kicker-rule"></span>THE CINEMA OF YOUTUBE<span class="vision-kicker-rule"></span></div>
+                <h1 class="vision-hero-title">The whole of YouTube,<br /><em>projected like cinema.</em></h1>
+                <p class="vision-hero-sub">Today&rsquo;s uploads, live broadcasts and the deep archive &mdash; every screen in one warm, quiet room.</p>
+                <div class="vision-hero-meta"><span class="vision-live-dot"></span><span id="visionHeroMeta">Screening today&rsquo;s signal</span></div>
+              </div>
+              <figure class="vision-marquee" aria-hidden="true">
+                <div class="vision-marquee-screen" id="visionMarquee">
+                  <div class="vision-marquee-fallback">A1</div>
+                  <i class="vision-bar vision-bar-top"></i>
+                  <i class="vision-bar vision-bar-bottom"></i>
+                  <figcaption class="vision-marquee-cap"><span id="visionMarqueeNo">01</span><span class="vision-cap-sep">/</span><span id="visionMarqueeCap">Waiting on today&rsquo;s signal&hellip;</span></figcaption>
+                </div>
+                <div class="vision-marquee-rail">
+                  <span class="vision-rail-label">NOW SCREENING</span>
+                  <span class="vision-rail-title" id="visionRailTitle">Fresh reels screen here once the feed lands.</span>
+                </div>
+              </figure>
+            </div>
+            <div class="vision-chips" id="visionChips" role="tablist" aria-label="Vision feeds"></div>
+            <div class="vision-searchnote" id="visionSearchNote" hidden></div>
+            <div class="vision-error" id="visionError" hidden></div>
+            <div class="vision-grid" id="visionGrid" aria-live="polite"></div>
+            <div class="vision-foot">SWAARA VISION · POWERED BY YOUTUBE — STREAMS STAY ON YOUTUBE, NEVER RE-HOSTED · NO ADS INJECTED HERE</div>
+          </div>
+          <div class="vision-watch" id="visionWatch" hidden>
+            <div class="vision-ambient" id="visionAmbient" aria-hidden="true"></div>
+            <div class="vision-watch-top">
+              <button class="vision-back" id="visionBackBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span>Back to the grid</span></button>
+              <span class="vision-nowplaying-pill"><span class="vision-np-dot"></span>Now watching</span>
+            </div>
+            <div class="vision-stage" id="visionStage"><div id="yt-vision"></div></div>
+            <div class="vision-meta">
+              <h1 class="vision-title" id="visionTitle">—</h1>
+              <div class="vision-chan-row">
+                <span class="vision-avatar" id="visionAvatar">S</span><img class="vision-avatar-img" id="visionAvatarImg" alt="" hidden />
+                <div class="vision-chan"><div class="vision-channel" id="visionChannel">—</div><div class="vision-views" id="visionViews">—</div></div>
+                <a class="vision-open-yt" id="visionOpenYt" href="#" target="_blank" rel="noopener">Open on YouTube<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+              </div>
+              <p class="vision-desc" id="visionDesc"></p>
+            </div>
+            <div class="vision-next-head"><span>Up next</span></div>
+            <div class="vision-grid vision-next-grid" id="visionNextGrid"></div>
+          </div>
+        </div>
+      </section>
+
+    </div><!-- /views -->
+  </main>
+
+  <!-- ══════════ RIGHT PANEL (lyrics / queue) ══════════ -->
+  <aside class="right-panel" id="rightPanel" aria-label="Side panel">
+    <div class="rp-tabs" role="tablist">
+      <button class="rp-tab is-active" data-rptab="lyrics" role="tab">Lyrics</button>
+      <button class="rp-tab" data-rptab="queue" role="tab">Queue</button>
+      <button class="icon-btn rp-close" id="closeRightPanel" aria-label="Close panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="rp-body">
+      <div class="rp-pane is-active" id="rp-lyrics" role="tabpanel">
+        <div class="lyrics-head">
+          <img class="lyrics-art" id="lyricsArt" alt="" />
+          <div><div class="lyrics-title" id="lyricsTitle">—</div><div class="lyrics-artist" id="lyricsArtist">—</div></div>
+        </div>
+        <div class="lyrics-scroll" id="lyricsScroll">
+          <div class="lyrics-empty" id="lyricsEmpty">
+            <div class="lyrics-empty-glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 11h16M4 16h9"/></svg></div>
+            <p>Lyrics will bloom here as soon as a track starts.</p>
+          </div>
+        </div>
+      </div>
+      <div class="rp-pane" id="rp-queue" role="tabpanel">
+        <div class="queue-head"><span class="queue-title">Up Next</span><button class="queue-clear" id="clearQueueBtn">Clear queue</button></div>
+        <div class="queue-list" id="queueList"></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ══════════ FULLSCREEN NOW PLAYING ══════════ -->
+  <div class="np-overlay" id="npOverlay" role="dialog" aria-label="Now playing" aria-hidden="true">
+    <img class="np-ambient-img" id="npOverlayArt" alt="" />
+    <div class="np-aura np-aura-a" aria-hidden="true"></div>
+    <div class="np-aura np-aura-b" aria-hidden="true"></div>
+    <div class="np-ambient-scrim"></div>
+    <button class="np-overlay-close icon-btn" id="npOverlayClose" aria-label="Close player"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+    <div class="np-overlay-inner">
+      <div class="mode-switch mode-switch-hero" role="group" aria-label="Player mode — music or video">
+        <span class="mode-thumb" aria-hidden="true"></span>
+        <button class="mode-opt is-active" data-mode="music" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg><span>Music</span></button>
+        <button class="mode-opt" data-mode="video" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="14.5" height="12" rx="2.5"/><path d="M17 10.5l4.5-2.7v8.4L17 13.5"/></svg><span>Video</span></button>
+      </div>
+      <div class="np-overlay-art-wrap">
+        <div class="np-halo-glow"></div>
+        <div class="np-halo"></div>
+        <img class="np-overlay-art" id="npOverlayArtwork" alt="Album artwork" />
+      </div>
+      <div class="sticker sticker-a" aria-hidden="true">100%<br>AD-FREE</div>
+      <div class="sticker sticker-b" aria-hidden="true">HI-RES<br>SOUL</div>
+      <div class="np-overlay-meta">
+        <span class="billboard-tag">Now spinning</span>
+        <h1 class="np-overlay-title" id="npOverlayTitle">—</h1>
+        <div class="np-overlay-artist" id="npOverlayArtist">—</div>
+        <div class="np-overlay-likes">
+          <button class="like-btn like-btn-big" id="npOverlayLike" aria-label="Like" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 12.6 12 20l-7.5-7.4A5.4 5.4 0 0 1 12 5.9a5.4 5.4 0 0 1 7.5 6.7Z"/></svg></button>
+          <button class="btn-ghost" id="npOverlayAddToPlaylist">Add to playlist</button>
+          <button class="btn-ghost" id="npOverlayGotoArtist">Artist page</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ PLAYER BAR ══════════ -->
+  <footer class="playerbar" aria-label="Player">
+    <div class="pb-vision-track pb-vision-only" aria-label="Now watching">
+      <img class="vision-pb-art" id="visionPbArt" alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2315121F'/%3E%3Cpath d='M26 22v20c0 1.5 1.65 2.4 2.9 1.57l15.3-10a1.9 1.9 0 0 0 0-3.14l-15.3-10A1.9 1.9 0 0 0 26 22Z' fill='%23FF3D2E'/%3E%3C/svg%3E" />
+      <div class="pb-meta">
+        <div class="pb-title vision-pb-title" id="visionPbTitle">Vision — YouTube inside Swaara</div>
+        <div class="pb-artist" id="visionPbChannel">Pick something to watch</div>
+      </div>
+      <button class="pb-btn vision-pb-pause" id="visionPbPause" aria-label="Play or pause the video" aria-pressed="false">
+        <svg class="ic-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13c0 1.55 1.7 2.5 3 1.7l10.2-6.5a2 2 0 0 0 0-3.4L11 3.8a2 2 0 0 0-3 1.7Z"/></svg>
+        <svg class="ic-pause" viewBox="0 0 24 24" fill="currentColor" style="display:none" aria-hidden="true"><rect x="6.8" y="5" width="3.6" height="14" rx="1.2"/><rect x="13.6" y="5" width="3.6" height="14" rx="1.2"/></svg>
+      </button>
+    </div>
+    <div class="pb-vision-eq pb-vision-only" id="visionEqBars" aria-hidden="true"><b class="vision-eq-label">SWAARA VISION</b></div>
+    <div class="pb-track pb-music-only">
+      <button class="pb-art-btn" id="pbArtBtn" aria-label="Expand now playing">
+        <img class="pb-art" id="pbArt" alt="" />
+        <span class="pb-art-expand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h5v5M9 20H4v-5M20 4l-7 7M4 20l7-7"/></svg></span>
+      </button>
+      <div class="pb-meta">
+        <div class="pb-title" id="pbTitle">Welcome to Swaara</div>
+        <div class="pb-artist" id="pbArtist">Press play on something great</div>
+      </div>
+      <button class="like-btn" id="pbLike" aria-label="Like" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 12.6 12 20l-7.5-7.4A5.4 5.4 0 0 1 12 5.9a5.4 5.4 0 0 1 7.5 6.7Z"/></svg></button>
+    </div>
+
+    <div class="pb-center pb-music-only">
+      <div class="pb-controls">
+        <button class="pb-btn pb-side" id="shuffleBtn" aria-label="Shuffle" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg></button>
+        <button class="pb-btn" id="prevBtn" aria-label="Previous"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 20 9 12l10-8v16Z"/><rect x="5" y="5" width="2.5" height="14" rx="1"/></svg></button>
+        <button class="pb-btn pb-play" id="playPauseBtn" aria-label="Play or pause">
+          <svg class="ic-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13c0 1.55 1.7 2.5 3 1.7l10.2-6.5a2 2 0 0 0 0-3.4L11 3.8a2 2 0 0 0-3 1.7Z"/></svg>
+          <svg class="ic-pause" viewBox="0 0 24 24" fill="currentColor" style="display:none"><rect x="6.8" y="5" width="3.6" height="14" rx="1.2"/><rect x="13.6" y="5" width="3.6" height="14" rx="1.2"/></svg>
+        </button>
+        <button class="pb-btn" id="nextBtn" aria-label="Next"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m5 4 10 8-10 8V4Z"/><rect x="16.5" y="5" width="2.5" height="14" rx="1"/></svg></button>
+        <button class="pb-btn pb-side is-on" id="repeatBtn" aria-label="Repeat" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11v-2a4 4 0 0 1 4-4h14M7 22l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg><span class="repeat-badge" id="repeatBadge" hidden>1</span></button>
+      </div>
+      <div class="pb-seek">
+        <span class="pb-time" id="pbElapsed">0:00</span>
+        <div class="seekbar" id="seekbar" role="slider" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+          <div class="seekbar-track"><div class="seekbar-fill" id="seekbarFill"></div></div>
+          <div class="seekbar-knob" id="seekbarKnob"></div>
+        </div>
+        <span class="pb-time" id="pbTotal">0:00</span>
+      </div>
+    </div>
+
+    <div class="pb-right">
+      <button class="icon-btn pb-icon pb-music-only" id="speedBtn" aria-label="Playback speed"><span class="speed-label" id="speedLabel">1×</span></button>
+      <button class="icon-btn pb-icon pb-music-only" id="sleepBtn" aria-label="Sleep timer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      <div class="mode-switch mode-switch-compact pb-music-only" role="group" aria-label="Player mode — music or video">
+        <span class="mode-thumb" aria-hidden="true"></span>
+        <button class="mode-opt is-active" data-mode="music" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg><span>Music</span></button>
+        <button class="mode-opt" data-mode="video" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="14.5" height="12" rx="2.5"/><path d="M17 10.5l4.5-2.7v8.4L17 13.5"/></svg><span>Video</span></button>
+      </div>
+      <button class="icon-btn pb-icon pb-music-only" id="lyricsToggleBtn" aria-label="Toggle lyrics" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 11h16M4 16h9"/></svg></button>
+      <button class="icon-btn pb-icon is-on pb-music-only" id="queueToggleBtn" aria-label="Toggle queue" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 6h16M4 11h10M4 16h7"/><circle cx="17.5" cy="16.5" r="2.4"/></svg></button>
+      <div class="pb-volume pb-music-only">
+        <button class="icon-btn pb-icon" id="muteBtn" aria-label="Mute or unmute"><svg class="ic-vol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path class="vol-waves" d="M16.5 9.5a4 4 0 0 1 0 5M19 7a7.5 7.5 0 0 1 0 10"/></svg><svg class="ic-vol-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="m17 9 5 5M22 9l-5 5"/></svg></button>
+        <input type="range" class="volume-slider" id="volumeSlider" min="0" max="100" value="80" aria-label="Volume" />
+      </div>
+      <button class="vision-exit pb-vision-only" id="visionExitBtn" aria-label="Switch back to Music mode">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg>
+        <span>Music</span>
+      </button>
+    </div>
+  </footer>
+</div>
+
+<!-- hidden YouTube players (audio pipeline) -->
+<div class="yt-hidden" aria-hidden="true"><div id="yt-a"></div><div id="yt-b"></div><div class="video-watchbar" id="videoWatchbar"><span class="watchbar-dot"></span><span class="watchbar-kicker">Watching</span><span class="watchbar-title" id="videoWatchbarTitle">—</span><button class="watchbar-exit" id="watchbarExit" aria-label="Back to music mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg><span>Music</span></button></div></div>
+
+<!-- mode switch wave FX -->
+<canvas id="modeFx" aria-hidden="true"></canvas>
+<!-- toasts -->
+<div class="toast-stack" id="toastStack" aria-live="polite"></div>
+<!-- context menu -->
+<div class="ctx-menu" id="ctxMenu" role="menu"></div>
+<!-- add-to-playlist popover -->
+<div class="atpl-pop" id="atplPop" role="dialog" aria-label="Add to playlist"></div>
+<!-- sleep popover -->
+<div class="sleep-pop" id="sleepPop" role="dialog" aria-label="Sleep timer"></div>
+<!-- speed popover -->
+<div class="speed-pop" id="speedPop" role="dialog" aria-label="Playback speed"></div>
+
+<script>window.onYouTubeIframeAPIReady = function () { window.__swYtPending = true; };</script>
+<script src="https://www.youtube.com/iframe_api" async></script>
+<script src="/js/lib.js?v=31"></script>
+<script src="/js/api.js?v=31"></script>
+<script src="/js/recommend.js?v=31"></script>
+<script src="/js/store.js?v=31"></script>
+<script src="/js/player.js?v=31"></script>
+<script src="/js/lyrics.js?v=31"></script>
+<script src="/js/views.js?v=31"></script>
+<script src="/js/vision.js?v=31"></script>
+<script src="/js/modeswitch.js?v=31"></script>
+<script src="/js/app.js?v=31"></script>
+<script src="/js/desktop-ota.js?v=1"></script>
+<script src="/js/equalizer.js?v=1"></script>
+<div class="ambient-strip" id="ambientStrip" aria-hidden="true"></div>
+</body>
+</html>

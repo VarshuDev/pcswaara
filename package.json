@@ -1,0 +1,33 @@
+{
+  "name": "a1-swaara",
+  "productName": "A1 Swaara",
+  "version": "1.0.0",
+  "description": "A1 Swaara — Sovereign, ad-free PC music player with Over-The-Air updates",
+  "main": "electron/main.cjs",
+  "author": {
+    "name": "VarshuDev",
+    "url": "https://github.com/VarshuDev"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/VarshuDev/pcswaara.git"
+  },
+  "license": "GPL-3.0-or-later",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron .",
+    "build:icons": "powershell -ExecutionPolicy Bypass -File tools/generate-icons.ps1",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder --win nsis",
+    "dist:x64": "electron-builder --win nsis --x64",
+    "dist:publish": "electron-builder --win nsis --publish always",
+    "ota-server": "node tools/selfhosted-ota-server.mjs"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11"
+  },
+  "devDependencies": {
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8"
+  }
+}

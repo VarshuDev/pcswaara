@@ -1,0 +1,15 @@
+node_modules/
+dist/
+dist-unpacked/
+*.log
+.DS_Store
+Thumbs.db
+.env
+.env.local
+latest.yml
+latest-mac.yml
+latest-linux.yml
+*.blockmap
+*.exe
+*.zip
+.sudo_as_admin_successful

@@ -1,0 +1,47 @@
+appId: com.varshudev.a1swaara
+productName: A1 Swaara
+copyright: Copyright © 2026 VarshuDev
+
+directories:
+  output: dist
+  buildResources: electron/assets
+
+files:
+  - "electron/**/*"
+  - "swaara-web/**/*"
+  - "!swaara-web/.vercel"
+  - "!swaara-web/.github"
+  - "!swaara-web/mobile"
+  - "!tools"
+  - "!uploads"
+  - "!*.zip"
+  - "!*.html"
+
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: electron/assets/icon.ico
+  artifactName: "${productName}-Setup-${version}.${ext}"
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  allowElevation: true
+  createDesktopShortcut: always
+  createStartMenuShortcut: true
+  shortcutName: "A1 Swaara"
+  uninstallDisplayName: "A1 Swaara"
+  installerIcon: electron/assets/icon.ico
+  uninstallerIcon: electron/assets/icon.ico
+  deleteAppDataOnUninstall: false
+  runAfterFinish: true
+  differentialPackage: true
+
+publish:
+  provider: github
+  owner: VarshuDev
+  repo: pcswaara
+  releaseType: release

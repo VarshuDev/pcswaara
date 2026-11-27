@@ -1,0 +1,22 @@
+{
+  "appId": "dev.varshudev.swaara",
+  "appName": "A1 Swaara",
+  "webDir": "../public",
+  "backgroundColor": "#000000",
+  "ios": {
+    "contentInset": "never",
+    "preferredContentMode": "mobile",
+    "allowsLinkPreview": false
+  },
+  "server": {
+    "iosScheme": "capacitor"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 650,
+      "launchAutoHide": true,
+      "backgroundColor": "#000000",
+      "showSpinner": false
+    }
+  }
+}
