@@ -301,7 +301,7 @@ SWAARA.vision = (function () {
 
   function handlePlayerError(e) {
     const code = e && e.data;
-    const embeddable = code === 2 || code === 5 || code === 100 || code === 101 || code === 150;
+    const embeddable = code === 2 || code === 5 || code === 100 || code === 101 || code === 150 || code === 152;
     if (currentVideo) failedIds.add(currentVideo.videoId);
     window.clearTimeout(embedWatchdog);
     if (embeddable && embedFails < 4) {

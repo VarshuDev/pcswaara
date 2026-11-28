@@ -66,14 +66,15 @@ async function createMainWindow(serverUrl) {
     },
   });
 
-  // Clean Electron from User-Agent for standard Chrome compatibility
+  // Clean Electron and app tokens from User-Agent for standard Chrome compatibility
   session.defaultSession.webRequest.onBeforeSendHeaders(
     { urls: ['*://*.youtube.com/*', '*://*.youtube-nocookie.com/*', '*://*.googlevideo.com/*'] },
     (details, callback) => {
       const headers = { ...details.requestHeaders };
-      const ua = headers['User-Agent'] || '';
-      if (ua.includes('Electron')) {
-        headers['User-Agent'] = ua.replace(/\sElectron\/[0-9.]+/g, '');
+      let ua = headers['User-Agent'] || '';
+      if (ua.includes('Electron') || ua.includes('a1-swaara')) {
+        ua = ua.replace(/\sElectron\/[0-9.]+/g, '').replace(/\sa1-swaara\/[0-9.]+/g, '');
+        headers['User-Agent'] = ua;
       }
       callback({ cancel: false, requestHeaders: headers });
     }

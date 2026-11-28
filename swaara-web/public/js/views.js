@@ -8,6 +8,30 @@ var SWAARA = window.SWAARA = window.SWAARA || {};
 SWAARA.router = {
   current: 'home',
   stack: [],
+  forwardStack: [],
+  _currentPayload: null,
+
+  updateNavButtons() {
+    const backBtn = document.getElementById('navBackBtn');
+    const fwdBtn = document.getElementById('navForwardBtn');
+    if (backBtn) backBtn.disabled = this.stack.length === 0;
+    if (fwdBtn) fwdBtn.disabled = this.forwardStack.length === 0;
+  },
+
+  back() {
+    if (!this.stack.length) return;
+    const prev = this.stack.pop();
+    this.forwardStack.push({ name: this.current, payload: this._currentPayload });
+    this.go(prev.name, prev.payload, { push: false });
+  },
+
+  forward() {
+    if (!this.forwardStack.length) return;
+    const next = this.forwardStack.pop();
+    this.stack.push({ name: this.current, payload: this._currentPayload });
+    this.go(next.name, next.payload, { push: false });
+  },
+
   go(name, payload = null, { push = true } = {}) {
     const views = document.querySelectorAll('.view');
     views.forEach((v) => v.classList.toggle('is-active', v.dataset.view === name));
@@ -16,9 +40,15 @@ SWAARA.router = {
       b.classList.toggle('is-active', on);
       if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
     });
-    document.getElementById('crumbLabel').innerHTML = `<span class="crumb-dot"></span>${name.charAt(0).toUpperCase() + name.slice(1)}`;
-    if (push && this.current && this.current !== name) this.stack.push({ name: this.current });
+    const crumb = document.getElementById('crumbLabel');
+    if (crumb) crumb.innerHTML = `<span class="crumb-dot"></span>${name.charAt(0).toUpperCase() + name.slice(1)}`;
+    if (push && this.current && this.current !== name) {
+      this.stack.push({ name: this.current, payload: this._currentPayload });
+      this.forwardStack = [];
+    }
+    this._currentPayload = payload;
     this.current = name;
+    this.updateNavButtons();
     const top = document.querySelector(`.view.is-active`);
     if (top) top.scrollTop = 0;
     if (name === 'home') SWAARA.views.renderHome();

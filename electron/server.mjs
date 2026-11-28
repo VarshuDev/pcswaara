@@ -64,7 +64,7 @@ async function serveStatic(req, res, pathname, rootDir) {
     const ext = extname(file).toLowerCase();
     const fingerprinted = /[?&]v=/.test(req.url) || /[?&]v=/.test(pathname);
     const noCache = ext === '.html' || pathname.endsWith('/sw.js');
-    const cacheCtl = noCache ? 'no-cache' : fingerprinted ? 'public, max-age=31536000, immutable' : 'public, max-age=3600';
+    const cacheCtl = 'no-cache, must-revalidate';
     const etag = `W/"${Math.floor(s.mtimeMs)}-${s.size}"`;
     const inm = req.headers['if-none-match'];
 
@@ -121,7 +121,7 @@ function checkPortFree(port, host = '127.0.0.1') {
 
 export async function startEmbeddedServer(options = {}) {
   const host = options.host || '127.0.0.1';
-  let desiredPort = Number(options.port || process.env.PORT || 8090);
+  let desiredPort = options.port !== undefined ? Number(options.port) : Number(process.env.PORT || 8090);
 
   // If 8090 is in use, fallback to 0 (system assigns free port)
   const isFree = await checkPortFree(desiredPort, host);

@@ -97,8 +97,8 @@ body{background:#101012;color:#F5F5F7;font-family:-apple-system,BlinkMacSystemFo
 @media (prefers-reduced-motion:reduce){.splash{display:none}}
 
 </style>
-<link rel="preload" as="image" href="/assets/hero-liquid-chrome.jpg?v=31" fetchpriority="high" />
-<link rel="stylesheet" href="/css/app.css?v=31" />
+<link rel="preload" as="image" href="/assets/hero-liquid-chrome.jpg?v=32" fetchpriority="high" />
+<link rel="stylesheet" href="/css/app.css?v=32" />
 </head>
 <body data-theme="dark" data-accent="holo">
 <div class="splash" id="splashScreen" role="presentation" aria-hidden="true">
@@ -228,12 +228,13 @@ body{background:#101012;color:#F5F5F7;font-family:-apple-system,BlinkMacSystemFo
     <div class="side-playlists" id="sidePlaylists" aria-label="Your playlists"></div>
 
     <div class="side-foot">
-      <div class="side-badge"><span class="live-dot"></span> INNERTUBE DIRECT · 0 ADS</div>
-      <a class="side-github" href="https://github.com/VarshuDev/A1Swaara" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.9 10.9c.6.1.8-.25.8-.56v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.35-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.75 2.7 1.3 3.3 1 .1-.75.4-1.3.75-1.6-2.55-.3-5.25-1.3-5.25-5.7 0-1.3.45-2.3 1.2-3.15-.15-.3-.5-1.5.1-3.1 0 0 .95-.3 3.15 1.2a10.9 10.9 0 0 1 5.8 0c2.2-1.5 3.15-1.2 3.15-1.2.6 1.6.25 2.8.1 3.1.75.85 1.2 1.85 1.2 3.15 0 4.4-2.7 5.4-5.3 5.7.4.35.8 1.05.8 2.1v3.1c0 .3.2.65.8.55A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg>
-        <span>VarshuDev/A1Swaara</span>
-      </a>
-      <div class="side-version">A1 SWAARA WEB · v9.0 SOUND &amp; VISION</div>
+      <div class="desktop-app-badge">
+        <span class="desktop-dot"></span>
+        <div class="desktop-badge-text">
+          <strong class="desktop-badge-name">A1 SWAARA PC</strong>
+          <span class="desktop-badge-ver" id="desktopSideVersion">v1.0.0 · Native Audio</span>
+        </div>
+      </div>
     </div>
   </aside>
 
@@ -243,26 +244,34 @@ body{background:#101012;color:#F5F5F7;font-family:-apple-system,BlinkMacSystemFo
 
     <!-- top bar -->
     <header class="topbar">
+      <div class="topbar-nav-controls">
+        <button class="nav-arrow-btn" id="navBackBtn" title="Back (Alt+Left)" disabled aria-label="Go back in history">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <button class="nav-arrow-btn" id="navForwardBtn" title="Forward (Alt+Right)" disabled aria-label="Go forward in history">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+      </div>
       <div class="crumb" id="crumbLabel"><span class="crumb-dot"></span>HOME</div>
       <div class="search-wrap" id="searchWrap">
         <svg class="search-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
-        <input class="search-input" id="globalSearch" type="text" placeholder="Search songs, artists, albums…" autocomplete="off" spellcheck="false" aria-label="Global search" />
+        <input class="search-input" id="globalSearch" type="text" placeholder="Search songs, artists, albums… (Ctrl+F)" autocomplete="off" spellcheck="false" aria-label="Global search" />
         <button class="search-clear" id="globalSearchClear" aria-label="Clear search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
         <kbd class="kbd search-kbd">/</kbd>
         <div class="suggest-pop" id="suggestPop" role="listbox" aria-label="Search suggestions"></div>
       </div>
-      <div class="app-mode" id="appModeToggle" role="group" aria-label="App mode — music or vision">
+      <div class="app-mode" id="appModeToggle" role="group" aria-label="App mode — audio or video">
         <span class="app-mode-thumb" aria-hidden="true"></span>
-        <button class="app-mode-opt is-active" data-appmode="music" aria-pressed="true">
+        <button class="app-mode-opt is-active" data-appmode="music" aria-pressed="true" title="Audio Music Mode">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg>
-          <span>Music</span>
+          <span>Audio</span>
         </button>
-        <button class="app-mode-opt" data-appmode="vision" aria-pressed="false">
+        <button class="app-mode-opt" data-appmode="vision" aria-pressed="false" title="Video Streaming Mode">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.5 6.4v11.2c0 1.15 1.25 1.85 2.2 1.24l8.9-5.6a1.47 1.47 0 0 0 0-2.48l-8.9-5.6a1.47 1.47 0 0 0-2.2 1.24Z"/></svg>
-          <span>Vision</span>
+          <span>Video</span>
         </button>
       </div>
-      <button class="icon-btn topbar-btn" id="historyBtn" aria-label="Recently played">
+      <button class="icon-btn topbar-btn" id="historyBtn" aria-label="Recently played" title="Listening History">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 1.8"/></svg>
       </button>
     </header>
@@ -682,11 +691,6 @@ body{background:#101012;color:#F5F5F7;font-family:-apple-system,BlinkMacSystemFo
     <div class="np-ambient-scrim"></div>
     <button class="np-overlay-close icon-btn" id="npOverlayClose" aria-label="Close player"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
     <div class="np-overlay-inner">
-      <div class="mode-switch mode-switch-hero" role="group" aria-label="Player mode — music or video">
-        <span class="mode-thumb" aria-hidden="true"></span>
-        <button class="mode-opt is-active" data-mode="music" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg><span>Music</span></button>
-        <button class="mode-opt" data-mode="video" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="14.5" height="12" rx="2.5"/><path d="M17 10.5l4.5-2.7v8.4L17 13.5"/></svg><span>Video</span></button>
-      </div>
       <div class="np-overlay-art-wrap">
         <div class="np-halo-glow"></div>
         <div class="np-halo"></div>
@@ -757,20 +761,15 @@ body{background:#101012;color:#F5F5F7;font-family:-apple-system,BlinkMacSystemFo
     <div class="pb-right">
       <button class="icon-btn pb-icon pb-music-only" id="speedBtn" aria-label="Playback speed"><span class="speed-label" id="speedLabel">1×</span></button>
       <button class="icon-btn pb-icon pb-music-only" id="sleepBtn" aria-label="Sleep timer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
-      <div class="mode-switch mode-switch-compact pb-music-only" role="group" aria-label="Player mode — music or video">
-        <span class="mode-thumb" aria-hidden="true"></span>
-        <button class="mode-opt is-active" data-mode="music" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg><span>Music</span></button>
-        <button class="mode-opt" data-mode="video" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="14.5" height="12" rx="2.5"/><path d="M17 10.5l4.5-2.7v8.4L17 13.5"/></svg><span>Video</span></button>
-      </div>
       <button class="icon-btn pb-icon pb-music-only" id="lyricsToggleBtn" aria-label="Toggle lyrics" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 11h16M4 16h9"/></svg></button>
       <button class="icon-btn pb-icon is-on pb-music-only" id="queueToggleBtn" aria-label="Toggle queue" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 6h16M4 11h10M4 16h7"/><circle cx="17.5" cy="16.5" r="2.4"/></svg></button>
       <div class="pb-volume pb-music-only">
         <button class="icon-btn pb-icon" id="muteBtn" aria-label="Mute or unmute"><svg class="ic-vol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path class="vol-waves" d="M16.5 9.5a4 4 0 0 1 0 5M19 7a7.5 7.5 0 0 1 0 10"/></svg><svg class="ic-vol-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="m17 9 5 5M22 9l-5 5"/></svg></button>
         <input type="range" class="volume-slider" id="volumeSlider" min="0" max="100" value="80" aria-label="Volume" />
       </div>
-      <button class="vision-exit pb-vision-only" id="visionExitBtn" aria-label="Switch back to Music mode">
+      <button class="vision-exit pb-vision-only" id="visionExitBtn" aria-label="Switch back to Audio mode">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg>
-        <span>Music</span>
+        <span>Audio Mode</span>
       </button>
     </div>
   </footer>
@@ -794,16 +793,16 @@ body{background:#101012;color:#F5F5F7;font-family:-apple-system,BlinkMacSystemFo
 
 <script>window.onYouTubeIframeAPIReady = function () { window.__swYtPending = true; };</script>
 <script src="https://www.youtube.com/iframe_api" async></script>
-<script src="/js/lib.js?v=31"></script>
-<script src="/js/api.js?v=31"></script>
-<script src="/js/recommend.js?v=31"></script>
-<script src="/js/store.js?v=31"></script>
-<script src="/js/player.js?v=31"></script>
-<script src="/js/lyrics.js?v=31"></script>
-<script src="/js/views.js?v=31"></script>
-<script src="/js/vision.js?v=31"></script>
-<script src="/js/modeswitch.js?v=31"></script>
-<script src="/js/app.js?v=31"></script>
+<script src="/js/lib.js?v=32"></script>
+<script src="/js/api.js?v=32"></script>
+<script src="/js/recommend.js?v=32"></script>
+<script src="/js/store.js?v=32"></script>
+<script src="/js/player.js?v=32"></script>
+<script src="/js/lyrics.js?v=32"></script>
+<script src="/js/views.js?v=32"></script>
+<script src="/js/vision.js?v=32"></script>
+<script src="/js/modeswitch.js?v=32"></script>
+<script src="/js/app.js?v=32"></script>
 <script src="/js/desktop-ota.js?v=1"></script>
 <script src="/js/equalizer.js?v=1"></script>
 <div class="ambient-strip" id="ambientStrip" aria-hidden="true"></div>

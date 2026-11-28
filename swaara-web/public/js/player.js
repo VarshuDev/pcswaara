@@ -275,6 +275,9 @@ SWAARA.player = {
 
   /* ── core transport ───────────────────────────────────── */
   async _playAtIndex(index, { autoplay = true } = {}) {
+    if (window.SWAARA?.vision?.pauseVisionVideo) {
+      window.SWAARA.vision.pauseVisionVideo();
+    }
     const track = this.queue[index];
     if (!track) return;
     this.current = track;
@@ -338,6 +341,9 @@ SWAARA.player = {
   },
 
   togglePlay() {
+    if (window.SWAARA?.vision?.pauseVisionVideo) {
+      window.SWAARA.vision.pauseVisionVideo();
+    }
     const eng = this._activeEngine();
     if (!this.current) { SWAARA.toast('Pick a track first', 'cyan'); return; }
     if (!eng) { SWAARA.toast(window.__SWAARA_SNAPSHOT__ ? 'No audio in the offline snapshot — open the live preview on :8090' : 'YouTube player unavailable — allow youtube.com or reload', 'red'); return; }
@@ -410,14 +416,38 @@ SWAARA.player = {
     }
     this._updatePlayPauseUI();
   },
-  _onError(i, code) {
+  async _onError(i, code) {
     if (i !== this.active) return;
     console.warn('YT engine error', code);
+    const track = this.current;
+    const isRestricted = code === 101 || code === 150 || code === 152;
+
+    // Auto-recovery: if embedding is restricted, try to find an alternative audio/video release
+    if (isRestricted && track && !track._hasRetriedAlternate) {
+      track._hasRetriedAlternate = true;
+      try {
+        const query = `${track.title} ${track.artist || ''} audio`;
+        const res = await SWAARA.api.search(query, 'songs');
+        const candidate = (res.tracks || []).find((t) => t.id && t.id !== track.id);
+        if (candidate) {
+          SWAARA.toast(`Restricted embed — switched to playable release of "${track.title}"`, 'cyan');
+          candidate._hasRetriedAlternate = true;
+          this.queue[this.queueIndex] = candidate;
+          this.current = candidate;
+          this._syncNowPlayingUI(candidate);
+          await this._loadAndPlay(candidate, { autoplay: true });
+          return;
+        }
+      } catch (err) {
+        console.warn('Alternate track lookup failed', err);
+      }
+    }
+
     const msg =
-      code === 101 || code === 150 ? 'This video is embedding-restricted — skipping'
+      isRestricted ? `Embedding restricted by owner — skipping "${track?.title || 'track'}"`
       : code === 100 ? 'Video was removed from YouTube — skipping'
       : code === 2 ? 'Invalid video id — skipping'
-      : `Playback error ${code} — skipping (if this persists, the embed is being blocked)`;
+      : `Playback error ${code} — skipping track`;
     SWAARA.toast(msg, 'red');
     setTimeout(() => this.next(true), 600);
   },
